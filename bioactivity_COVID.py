@@ -1,12 +1,12 @@
 # Import necessary libraries
 
-import pandas as pd
-from chembl_webresource_client.new_client import new_client
+import pandas as pd # to create and manipulate dataframes
+from chembl_webresource_client.new_client import new_client # to search for targets and activities
 import numpy as np
-from rdkit import Chem
+from rdkit import Chem # to create and manipulate molecules
 from rdkit.Chem import Descriptors, Lipinski
-import seaborn as sns
-import matplotlib.pyplot as plt
+import seaborn as sns # to create and manipulate plots  
+import matplotlib.pyplot as plt # to create and manipulate plots
 
 # Target search for coronavirus
 
@@ -127,6 +127,8 @@ df7.to_csv('bioactivity_data_lipinski.csv', index=False)
 # data visualization
 
 df7 = pd.read_csv('bioactivity_data_lipinski.csv')
+df7.head(5)
+df7.info()
 
 plt.figure(figsize=(12,8))
 
@@ -142,5 +144,13 @@ plt.show()
 sns.scatterplot(x='MW', y='LogP', data=df7, hue='Bioactivity_class', edgecolor='black', alpha=0.7)
 plt.xlabel('MW', fontweight='bold')
 plt.ylabel('LogP', fontweight='bold')
+plt.title('Bioactityvity for Severe acute respiratory syndrome coronavirus 2', fontweight='bold')
+plt.show()
+
+# violin plot
+
+sns.violinplot(x='Bioactivity_class', y='MW', data=df7)
+plt.xlabel('Bioactivity Class', fontweight='bold')
+plt.ylabel('MW', fontweight='bold')
 plt.title('Bioactityvity for Severe acute respiratory syndrome coronavirus 2', fontweight='bold')
 plt.show()
