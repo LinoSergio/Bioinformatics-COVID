@@ -154,3 +154,38 @@ plt.xlabel('Bioactivity Class', fontweight='bold')
 plt.ylabel('MW', fontweight='bold')
 plt.title('Bioactityvity for Severe acute respiratory syndrome coronavirus 2', fontweight='bold')
 plt.show()
+
+# Function to convert IC50 to pIC50
+
+def pIC50(input):
+    pIC50 = []
+
+    for i in input['standard_value_norm']:
+        molar = i*(10**-9)
+        pIC50.append(-np.log10(molar))
+
+    input['pIC50'] = pIC50
+    x = input.drop("standard_value_norm", axis = 1)
+
+    return x
+
+
+# Function to normalize the data
+
+def norm_value(input):
+    norm= []
+
+    for i in input['standard_value']:
+        if i > 100000000:
+            i = 100000000
+        norm.append(i)
+    
+    input['standard_value_norm'] = norm
+    x = input.drop("standard_value", axis = 1)
+    return x
+
+#combiing the datasets with normalized and pIC50 values
+
+df_norm = norm_value(df7)
+df_final = pIC50(df_norm)
+df_final
